@@ -1,0 +1,789 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BinWatch – Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/css/dashboard.css' %}">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+
+        <div class="sb-blob sb-blob-1" aria-hidden="true"></div>
+        <div class="sb-blob sb-blob-2" aria-hidden="true"></div>
+
+        <nav class="sidebar-buttons" aria-label="Site sections">
+
+            <button class="sidebar-btn active" aria-current="page" aria-label="Home – current page">
+                <span class="btn-icon-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+                        <path d="M9 21V12h6v9"/>
+                    </svg>
+                </span>
+                <span class="btn-label">Home</span>
+                <span class="active-pip" aria-hidden="true"></span>
+            </button>
+
+            <button class="sidebar-btn" id="sidebarScheduleBtn" aria-label="Schedule">
+                <span class="btn-icon-wrap" aria-hidden="true"
+                    style="background-image: url('{% static 'core/images/calendar.png' %}');
+                           background-size: cover; background-position: center; background-repeat: no-repeat;">
+                </span>
+                <span class="btn-label">Schedule</span>
+                <span class="active-pip" aria-hidden="true"></span>
+            </button>
+
+            <button class="sidebar-btn" id="sidebarReportBtn" aria-label="Report Issue">
+                <span class="btn-icon-wrap" aria-hidden="true"
+                    style="background-image: url('{% static 'core/images/report.png' %}');
+                           background-size: cover; background-position: center; background-repeat: no-repeat;">
+                </span>
+                <span class="btn-label">Report Issue</span>
+                <span class="active-pip" aria-hidden="true"></span>
+            </button>
+
+<a href="{% url 'tracking' %}" class="sidebar-btn" aria-label="View Progress">
+    <span class="btn-icon-wrap" aria-hidden="true"
+        style="background-image: url('{% static 'core/images/loading.png' %}');
+               background-size: cover; background-position: center; background-repeat: no-repeat;">
+    </span>
+    <span class="btn-label">Track Progress</span>
+    <span class="active-pip" aria-hidden="true"></span>
+</a>
+
+            <button class="sidebar-btn" id="sidebarMapBtn" aria-label="View Map">
+                <span class="btn-icon-wrap" aria-hidden="true"
+                    style="background-image: url('{% static 'core/images/map.png' %}');
+                           background-size: cover; background-position: center; background-repeat: no-repeat;">
+                </span>
+                <span class="btn-label">Designated Dumpsters</span>
+                <span class="active-pip" aria-hidden="true"></span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-brand" aria-label="BinWatch">
+            <span class="brand-rule" aria-hidden="true"></span>
+            <span class="brand-name" aria-hidden="true">BinWatch</span>
+        </div>
+
+    </aside>
+
+    <!-- ═══ MAIN ═══ -->
+    <main class="main-content" id="main-content" tabindex="-1">
+
+        <div class="main-panel">
+            <div class="panel-topbar">
+                <img src="{% static 'core/images/background.png' %}" alt="BinWatch Logo" class="panel-logo">
+<a href="{% url 'tracking' %}" class="panel-action-btn" aria-label="Notifications">
+    <img src="{% static 'core/images/ringing.png' %}" alt="Notifications" class="notif-icon">
+    <span class="notif-badge"></span>
+</a>
+            </div>
+            <div class="panel-welcome">
+                <h1 class="welcome-heading">Welcome! Report issues, track progress, and stay updated.</h1>
+            </div>
+        </div>
+
+        <section class="quick-actions-section" aria-label="Quick actions">
+            <span class="scene-title">Quick Actions</span>
+            <div class="cards-row">
+
+                <div class="card-3d" id="scheduleCard" role="button" tabindex="0" aria-label="Schedule Calendar">
+                    <div class="card-slab"></div>
+                    <div class="card-face">
+                        <div class="icon-wrap">
+                            <img src="{% static 'core/images/calendar.png' %}" alt="" class="card-icon-img">
+                        </div>
+                        <div class="card-text">
+                            <span class="card-name">Schedule</span>
+                            <span class="card-sub">Calendar</span>
+                        </div>
+                        <span class="card-dot"></span>
+                    </div>
+                </div>
+
+                <div class="card-3d" id="reportCard" role="button" tabindex="0" aria-label="Report Form">
+                    <div class="card-slab"></div>
+                    <div class="card-face">
+                        <div class="icon-wrap">
+                            <img src="{% static 'core/images/report.png' %}" alt="" class="card-icon-img">
+                        </div>
+                        <div class="card-text">
+                            <span class="card-name">Report</span>
+                            <span class="card-sub">Form</span>
+                        </div>
+                        <span class="card-dot"></span>
+                    </div>
+                </div>
+
+<a href="{% url 'tracking' %}" class="card-3d" aria-label="Progress Status">
+    <div class="card-slab"></div>
+
+    <div class="card-face">
+        <div class="icon-wrap">
+            <img src="{% static 'core/images/loading.png' %}" alt="" class="card-icon-img">
+        </div>
+
+        <div class="card-text">
+            <span class="card-name">Progress</span>
+            <span class="card-sub">Status</span>
+        </div>
+
+        <span class="card-dot"></span>
+    </div>
+</a>
+
+                <div class="card-3d" id="mapCard" role="button" tabindex="0" aria-label="Designated Dumpsters">
+                    <div class="card-slab"></div>
+                    <div class="card-face">
+                        <div class="icon-wrap">
+                            <img src="{% static 'core/images/map.png' %}" alt="" class="card-icon-img">
+                        </div>
+                        <div class="card-text">
+                            <span class="card-name">Dumpsters</span>
+                            <span class="card-sub">Designated</span>
+                        </div>
+                        <span class="card-dot"></span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sheet backdrop (for report form only) -->
+        <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+
+        <!-- ═══ BOTTOM SHEET FORM ═══ -->
+        <div
+            class="bottom-sheet"
+            id="bottomSheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Report Waste Issue"
+            aria-expanded="false"
+        >
+            <div class="sheet-handle" aria-hidden="true"></div>
+
+            <div class="sheet-header" id="sheetHeader">
+                <div class="sheet-header-left">
+                    <div class="recycle-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="recycle-svg">
+                            <path d="M24 6L28 13H20L24 6Z" fill="#2DBE5F"/>
+                            <path d="M20 13L12 27H17L14 32H10L6 26L14 12L20 13Z" fill="#2DBE5F"/>
+                            <path d="M28 13L36 27H31L34 32H38L42 26L34 12L28 13Z" fill="#2DBE5F"/>
+                            <path d="M14 32H34L30 38H18L14 32Z" fill="#2DBE5F"/>
+                            <path d="M17 27H31L28 32H20L17 27Z" fill="#1a9946"/>
+                        </svg>
+                    </div>
+                    <div class="sheet-title-group">
+                        <span class="sheet-title">Report Waste Issue</span>
+                        <span class="sheet-subtitle">Help keep your community clean</span>
+                    </div>
+                </div>
+                <button class="sheet-close-btn" id="sheetCloseBtn" aria-label="Close form" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form class="sheet-form" id="reportForm" novalidate>
+
+                <div class="field-group" id="fg-name">
+                    <label class="field-label" for="f-name">
+                        Full Name <span class="req-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="input-shell">
+                        <span class="input-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                            </svg>
+                        </span>
+                        <input class="field-input" type="text" id="f-name" name="name"
+                            placeholder="e.g. Thabo Nkosi" autocomplete="name" required>
+                    </div>
+                    <span class="field-error" role="alert"></span>
+                </div>
+
+                <div class="field-group" id="fg-address">
+                    <label class="field-label" for="f-address">
+                        Address <span class="req-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="input-shell address-shell">
+                        <span class="input-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                                <circle cx="12" cy="9" r="2.5"/>
+                            </svg>
+                        </span>
+                        <input class="field-input" type="text" id="f-address" name="address"
+                            placeholder="Street, suburb, city" autocomplete="street-address" required>
+                        <button class="map-btn" type="button" id="locateBtn"
+                            aria-label="Use my current location" title="Use my location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                            </svg>
+                            <span class="map-btn-label">Locate</span>
+                        </button>
+                    </div>
+                    <span class="field-error" role="alert"></span>
+                </div>
+
+                <div class="field-group" id="fg-category">
+                    <label class="field-label" for="f-category">
+                        Issue Category <span class="req-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="input-shell select-shell">
+                        <span class="input-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <path d="M3 6h18M3 12h18M3 18h18"/>
+                            </svg>
+                        </span>
+                        <select class="field-input field-select" id="f-category" name="category" required>
+                            <option value="" disabled selected>Select a category…</option>
+                            <option value="missed">Missed Collection</option>
+                            <option value="overflowing">Overflowing Bin</option>
+                            <option value="dumping">Illegal Dumping</option>
+                        </select>
+                        <span class="select-chevron" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <span class="field-error" role="alert"></span>
+                </div>
+
+                <div class="sheet-cutoff" aria-hidden="true"></div>
+
+                <div class="sheet-expanded-fields">
+
+                    <div class="field-group" id="fg-desc">
+                        <label class="field-label" for="f-desc">
+                            Issue Description <span class="req-star" aria-hidden="true">*</span>
+                        </label>
+                        <div class="input-shell textarea-shell">
+                            <textarea class="field-input field-textarea" id="f-desc"
+                                name="description" placeholder="Describe the issue in detail…"
+                                rows="3" required></textarea>
+                        </div>
+                        <span class="field-error" role="alert"></span>
+                    </div>
+
+                    <div class="field-group" id="fg-image">
+                        <label class="field-label" for="f-image">
+                            Upload Image <span class="optional-tag">optional</span>
+                        </label>
+                        <label class="upload-zone" for="f-image" id="uploadZone">
+                            <input type="file" id="f-image" name="image" accept="image/*" class="upload-input">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <span class="upload-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="16 16 12 12 8 16"/>
+                                        <line x1="12" y1="12" x2="12" y2="21"/>
+                                        <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                                    </svg>
+                                </span>
+                                <span class="upload-text">Tap to upload photo</span>
+                                <span class="upload-sub">JPG, PNG, WEBP · max 10 MB</span>
+                            </div>
+                            <div class="upload-preview" id="uploadPreview">
+                                <img id="previewImg" src="" alt="Preview" class="preview-img">
+                                <button type="button" class="preview-remove" id="removeImg" aria-label="Remove image">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </label>
+                    </div>
+
+                    <button class="submit-btn" type="submit" id="submitBtn">
+                        <span class="submit-gloss" aria-hidden="true"></span>
+                        <span class="submit-content">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="submit-icon" aria-hidden="true">
+                                <polyline points="22 2 11 13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                            Submit Report
+                        </span>
+                        <span class="submit-loader" id="submitLoader" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" class="spin-icon">
+                                <circle cx="12" cy="12" r="9" stroke-opacity=".3"/>
+                                <path d="M21 12a9 9 0 0 1-9 9"/>
+                            </svg>
+                            Submitting…
+                        </span>
+                    </button>
+
+                </div>
+            </form>
+        </div>
+
+        <div class="success-toast" id="successToast" role="status" aria-live="polite">
+            <span class="toast-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </span>
+            Report submitted — thank you!
+        </div>
+
+    </main>
+</div>
+<!-- /.page-wrapper -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CALENDAR MODAL + BACKDROP
+════════════════════════════════════════════════════════ -->
+<div class="calendar-modal-backdrop" id="calendarBackdrop"></div>
+
+<section class="calendar-modal" id="calendarModal" role="dialog" aria-modal="true" aria-label="Trash collection schedule calendar">
+    <div class="calendar-modal-top">
+        <div class="calendar-title-wrap">
+            <span class="calendar-eyebrow">Collection Schedule</span>
+            <h2 class="calendar-title">Trash Collection Calendar</h2>
+            <p class="calendar-subtitle" id="calendarTodayText"></p>
+        </div>
+
+        <button class="calendar-close-btn" id="calendarCloseBtn" type="button" aria-label="Close calendar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="calendar-shell">
+        <div class="calendar-header">
+            <button class="calendar-nav-btn" id="prevMonthBtn" type="button" aria-label="Previous month">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </button>
+
+            <div class="calendar-month-year" id="calendarMonthYear"></div>
+
+            <button class="calendar-nav-btn" id="nextMonthBtn" type="button" aria-label="Next month">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="calendar-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+            <span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+
+        <div class="calendar-legend">
+            <div class="legend-item">
+                <span class="legend-dot legend-today"></span>
+                <span>Today</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot legend-collection"></span>
+                <span>Collection Day</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot legend-selected"></span>
+                <span>Selected</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="schedule-list-panel">
+        <div class="schedule-list-top">
+            <h3>Upcoming Collection Dates</h3>
+            <span class="schedule-badge" id="scheduleCountBadge">0 dates</span>
+        </div>
+        <div class="schedule-list" id="scheduleList"></div>
+    </div>
+</section>
+
+
+<script>
+/* ═══ SIDEBAR ═══ */
+document.querySelectorAll('.sidebar-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar-btn').forEach(b => {
+            b.classList.remove('active');
+            b.removeAttribute('aria-current');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-current', 'page');
+    });
+
+    btn.addEventListener('pointerdown', function(e) {
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        const rect = this.getBoundingClientRect();
+        r.style.left = (e.clientX - rect.left) + 'px';
+        r.style.top  = (e.clientY - rect.top) + 'px';
+        this.appendChild(r);
+        r.addEventListener('animationend', () => r.remove());
+    });
+});
+
+document.querySelectorAll('.card-3d').forEach(card => {
+    card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
+});
+
+
+/* ═══ BOTTOM SHEET ═══ */
+const sheet    = document.getElementById('bottomSheet');
+const backdrop = document.getElementById('sheetBackdrop');
+const closeBtn = document.getElementById('sheetCloseBtn');
+let expanded   = false;
+
+const SHEET_GAP = 16;
+function setSidebarOffset() {
+    const sidebar = document.querySelector('.sidebar');
+    const offset  = sidebar ? sidebar.getBoundingClientRect().right : 0;
+    sheet.style.left  = (offset + SHEET_GAP) + 'px';
+    sheet.style.right = SHEET_GAP + 'px';
+}
+setSidebarOffset();
+window.addEventListener('resize', setSidebarOffset);
+
+function expand() {
+    if (expanded) return;
+    expanded = true;
+    sheet.classList.add('expanded');
+    backdrop.classList.add('active');
+    document.body.classList.add('sheet-open');
+    sheet.setAttribute('aria-expanded', 'true');
+    if (closeBtn) closeBtn.style.display = 'flex';
+}
+
+function collapse() {
+    if (!expanded) return;
+    expanded = false;
+    sheet.classList.remove('expanded');
+    backdrop.classList.remove('active');
+    document.body.classList.remove('sheet-open');
+    sheet.setAttribute('aria-expanded', 'false');
+    if (closeBtn) closeBtn.style.display = 'none';
+}
+
+sheet.addEventListener('click', () => { if (!expanded) expand(); });
+closeBtn.addEventListener('click', (e) => { e.stopPropagation(); collapse(); });
+backdrop.addEventListener('click', collapse);
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        if (expanded) collapse();
+        if (calendarOpen) closeCalendarModal();
+    }
+});
+
+
+/* ═══ GEOLOCATION ═══ */
+const locateBtn    = document.getElementById('locateBtn');
+const addressInput = document.getElementById('f-address');
+
+locateBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!navigator.geolocation) { addressInput.placeholder = 'Geolocation not supported'; return; }
+    locateBtn.classList.add('locating');
+    locateBtn.disabled = true;
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+        const { latitude: lat, longitude: lon } = pos.coords;
+        try {
+            const res  = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+            const data = await res.json();
+            addressInput.value = data.display_name || `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+        } catch { addressInput.value = `${lat.toFixed(5)}, ${lon.toFixed(5)}`; }
+        locateBtn.classList.remove('locating');
+        locateBtn.disabled = false;
+    }, () => {
+        addressInput.placeholder = 'Could not get location';
+        locateBtn.classList.remove('locating');
+        locateBtn.disabled = false;
+    });
+});
+
+
+/* ═══ IMAGE UPLOAD PREVIEW ═══ */
+const fileInput   = document.getElementById('f-image');
+const placeholder = document.getElementById('uploadPlaceholder');
+const preview     = document.getElementById('uploadPreview');
+const previewImg  = document.getElementById('previewImg');
+const removeImg   = document.getElementById('removeImg');
+
+fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        previewImg.src = e.target.result;
+        placeholder.classList.add('hidden');
+        preview.classList.add('visible');
+    };
+    reader.readAsDataURL(file);
+});
+removeImg.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    fileInput.value = ''; previewImg.src = '';
+    placeholder.classList.remove('hidden');
+    preview.classList.remove('visible');
+});
+
+
+/* ═══ VALIDATION & SUBMIT ═══ */
+const form      = document.getElementById('reportForm');
+const submitBtn = document.getElementById('submitBtn');
+const toast     = document.getElementById('successToast');
+const reqFields = ['f-name','f-address','f-category','f-desc'];
+const errorMsgs = {
+    'f-name':     'Please enter your full name.',
+    'f-address':  'Please enter your address.',
+    'f-category': 'Please select an issue category.',
+    'f-desc':     'Please describe the issue.',
+};
+
+function showErr(id, msg) {
+    const fg = document.getElementById(id)?.closest('.field-group');
+    if (!fg) return;
+    fg.classList.add('has-error');
+    fg.querySelector('.field-error').textContent = msg;
+}
+function clearErr(id) {
+    const fg = document.getElementById(id)?.closest('.field-group');
+    if (!fg) return;
+    fg.classList.remove('has-error');
+    fg.querySelector('.field-error').textContent = '';
+}
+reqFields.forEach(id => {
+    const el = document.getElementById(id);
+    el?.addEventListener('input',  () => clearErr(id));
+    el?.addEventListener('change', () => clearErr(id));
+});
+function validate() {
+    let ok = true;
+    reqFields.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || !el.value.trim()) { showErr(id, errorMsgs[id]); ok = false; }
+        else clearErr(id);
+    });
+    return ok;
+}
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+    await new Promise(r => setTimeout(r, 1800));
+    submitBtn.classList.remove('loading');
+    submitBtn.disabled = false;
+    toast.classList.add('visible');
+    setTimeout(() => toast.classList.remove('visible'), 3500);
+    form.reset();
+    placeholder.classList.remove('hidden');
+    preview.classList.remove('visible');
+    collapse();
+});
+
+
+/* ═══ SUBMIT BUTTON — LIQUID GLASS ═══ */
+(function() {
+    const btn = document.getElementById('submitBtn');
+    if (!btn) return;
+    const glare = document.createElement('span');
+    glare.className = 'submit-glare';
+    btn.appendChild(glare);
+    btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        glare.style.left = (e.clientX - rect.left) + 'px';
+        glare.style.top  = (e.clientY - rect.top)  + 'px';
+    });
+    btn.addEventListener('mouseenter', () => { glare.style.opacity = '1'; });
+    btn.addEventListener('mouseleave', () => { glare.style.opacity = '0'; });
+    btn.addEventListener('pointerdown', (e) => {
+        if (btn.disabled) return;
+        const rect   = btn.getBoundingClientRect();
+        const size   = Math.max(rect.width, rect.height) * 1.2;
+        const ripple = document.createElement('span');
+        ripple.className = 'submit-ripple';
+        ripple.style.width  = size + 'px';
+        ripple.style.height = size + 'px';
+        ripple.style.left   = (e.clientX - rect.left) + 'px';
+        ripple.style.top    = (e.clientY - rect.top)  + 'px';
+        btn.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+    });
+})();
+
+
+/* ═══ CALENDAR MODAL ═══ */
+const calendarModal      = document.getElementById('calendarModal');
+const calendarBackdrop   = document.getElementById('calendarBackdrop');
+const calendarCloseBtn   = document.getElementById('calendarCloseBtn');
+const prevMonthBtn       = document.getElementById('prevMonthBtn');
+const nextMonthBtn       = document.getElementById('nextMonthBtn');
+const calendarGrid       = document.getElementById('calendarGrid');
+const calendarMonthYear  = document.getElementById('calendarMonthYear');
+const calendarTodayText  = document.getElementById('calendarTodayText');
+const scheduleList       = document.getElementById('scheduleList');
+const scheduleCountBadge = document.getElementById('scheduleCountBadge');
+
+const today = new Date();
+let currentMonth = today.getMonth();
+let currentYear  = today.getFullYear();
+let selectedDate = formatDateKey(today);
+let calendarOpen = false;
+
+const collectionDates = [
+    "2026-03-31","2026-04-07","2026-04-14","2026-04-21","2026-04-28",
+    "2026-05-05","2026-05-12","2026-05-19","2026-05-26"
+];
+
+function formatDateKey(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+}
+
+function prettyDate(dateString) {
+    const date = new Date(dateString + "T00:00:00");
+    return date.toLocaleDateString('en-ZA', { weekday:'short', day:'numeric', month:'long', year:'numeric' });
+}
+
+function openCalendarModal() {
+    calendarOpen = true;
+    renderCalendar(currentMonth, currentYear);
+    calendarBackdrop.classList.add('active');
+    calendarModal.classList.add('active');
+    document.body.classList.add('calendar-open');
+}
+
+function closeCalendarModal() {
+    calendarOpen = false;
+    calendarModal.classList.remove('active');
+    calendarBackdrop.classList.remove('active');
+    document.body.classList.remove('calendar-open');
+}
+
+function renderCalendar(month, year) {
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const firstDay    = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    calendarMonthYear.textContent = `${monthNames[month]} ${year}`;
+    calendarTodayText.textContent = `Today: ${today.toLocaleDateString('en-ZA', { weekday:'long', day:'numeric', month:'long', year:'numeric' })}`;
+    calendarGrid.innerHTML = '';
+
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'calendar-day empty';
+        calendarGrid.appendChild(empty);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dayDate = new Date(year, month, day);
+        const dateKey = formatDateKey(dayDate);
+        const dayBtn  = document.createElement('button');
+        dayBtn.type = 'button';
+        dayBtn.className = 'calendar-day';
+        dayBtn.textContent = day;
+        if (dateKey === formatDateKey(today))   dayBtn.classList.add('today');
+        if (collectionDates.includes(dateKey))  dayBtn.classList.add('collection-day');
+        if (dateKey === selectedDate)            dayBtn.classList.add('selected');
+        dayBtn.addEventListener('click', () => {
+            selectedDate = dateKey;
+            renderCalendar(currentMonth, currentYear);
+        });
+        calendarGrid.appendChild(dayBtn);
+    }
+    renderScheduleList();
+}
+
+function renderScheduleList() {
+    scheduleList.innerHTML = '';
+    const upcomingDates = collectionDates.filter(d => d >= formatDateKey(today)).sort();
+    scheduleCountBadge.textContent = `${upcomingDates.length} date${upcomingDates.length === 1 ? '' : 's'}`;
+    if (!upcomingDates.length) {
+        scheduleList.innerHTML = `<div class="schedule-empty">No collection dates available yet.</div>`;
+        return;
+    }
+    upcomingDates.forEach(dateString => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'schedule-item' + (dateString === selectedDate ? ' active' : '');
+        item.innerHTML = `
+            <span class="schedule-item-left">
+                <span class="schedule-item-dot"></span>
+                <span class="schedule-item-date">${prettyDate(dateString)}</span>
+            </span>
+            <span class="schedule-item-tag">Collection</span>`;
+        item.addEventListener('click', () => {
+            const d = new Date(dateString + "T00:00:00");
+            currentMonth = d.getMonth();
+            currentYear  = d.getFullYear();
+            selectedDate = dateString;
+            renderCalendar(currentMonth, currentYear);
+        });
+        scheduleList.appendChild(item);
+    });
+}
+
+prevMonthBtn.addEventListener('click', () => {
+    currentMonth--;
+    if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+    renderCalendar(currentMonth, currentYear);
+});
+nextMonthBtn.addEventListener('click', () => {
+    currentMonth++;
+    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+    renderCalendar(currentMonth, currentYear);
+});
+calendarCloseBtn.addEventListener('click', closeCalendarModal);
+calendarBackdrop.addEventListener('click', closeCalendarModal);
+
+
+/* ═══ QUICK ACTION CARDS + SIDEBAR LINKS ═══ */
+function openDumpsterMap() {
+    const fallback = 'https://www.google.com/maps/search/' + encodeURIComponent('waste disposal site or dumpster');
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            pos => window.open(`https://www.google.com/maps/search/waste+disposal+site+or+dumpster/@${pos.coords.latitude},${pos.coords.longitude},14z`, '_blank'),
+            ()  => window.open(fallback, '_blank')
+        );
+    } else {
+        window.open(fallback, '_blank');
+    }
+}
+
+document.getElementById('scheduleCard')?.addEventListener('click', openCalendarModal);
+document.getElementById('reportCard')?.addEventListener('click', expand);
+document.getElementById('progressCard')?.addEventListener('click', () => console.log('Progress coming soon.'));
+document.getElementById('mapCard')?.addEventListener('click', openDumpsterMap);
+
+document.getElementById('sidebarScheduleBtn')?.addEventListener('click', openCalendarModal);
+document.getElementById('sidebarReportBtn')?.addEventListener('click', expand);
+document.getElementById('sidebarProgressBtn')?.addEventListener('click', () => console.log('Progress coming soon.'));
+document.getElementById('sidebarMapBtn')?.addEventListener('click', openDumpsterMap);
+</script>
+
+</body>
+</html>
